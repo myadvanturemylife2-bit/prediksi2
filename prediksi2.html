@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Prediksi Sifat Larutan</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:40px;
+    background:#f5f7fa;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    max-width:800px;
+    box-shadow:0 0 8px rgba(0,0,0,0.15);
+}
+
+input{
+    padding:6px;
+    margin:4px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 18px;
+    background:#2e86de;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1b4f72;
+}
+
+#hasil{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Pernyataan Prediksi</h2>
+
+<p>
+Berdasarkan perubahan warna yang terjadi setelah larutan sampel ditetesi indikator
+fenolftalein (PP), saya memprediksi bahwa larutan sampel tersebut bersifat
+<input type="text" id="jawab1" placeholder="isi jawaban">
+</p>
+
+<p>
+Alasan saya adalah karena indikator fenolftalein berwarna
+<input type="text" id="jawab2" placeholder="warna dalam asam">
+dalam larutan asam dan berwarna
+<input type="text" id="jawab3" placeholder="warna dalam basa">
+dalam larutan basa.
+</p>
+
+<p>
+Pada percobaan yang diamati, larutan berubah menjadi
+<input type="text" id="jawab4" placeholder="warna hasil percobaan">,
+sehingga saya menyimpulkan bahwa larutan sampel tersebut kemungkinan merupakan larutan
+<input type="text" id="jawab5" placeholder="kesimpulan">
+</p>
+
+<button onclick="cekJawaban()">Periksa Jawaban</button>
+
+<p id="hasil"></p>
+
+</div>
+
+<script>
+
+function cekJawaban(){
+
+let j1 = document.getElementById("jawab1").value.toLowerCase();
+let j2 = document.getElementById("jawab2").value.toLowerCase();
+let j3 = document.getElementById("jawab3").value.toLowerCase();
+let j4 = document.getElementById("jawab4").value.toLowerCase();
+let j5 = document.getElementById("jawab5").value.toLowerCase();
+
+if(
+j1.includes("basa") &&
+(j2.includes("bening") || j2.includes("tidak")) &&
+j3.includes("merah") &&
+j4.includes("merah") &&
+j5.includes("basa")
+){
+document.getElementById("hasil").innerHTML =
+"✅ Jawaban kamu benar. Larutan bersifat BASA karena indikator PP berubah menjadi merah muda.";
+}
+else{
+document.getElementById("hasil").innerHTML =
+"❌ Jawaban belum tepat. Perhatikan kembali sifat indikator fenolftalein.";
+}
+
+}
+
+</script>
+
+</body>
+</html>
